@@ -162,12 +162,12 @@ em { font-style: italic; }
 /* ---------- Primeira tela ---------- */
 .hero {
   position: relative; overflow: hidden;
-  background:
-    radial-gradient(900px 500px at 85% 20%, rgba(211, 185, 144, .28), transparent 60%),
-    linear-gradient(180deg, var(--creme) 0%, #fbf8f3 100%);
+  /* Fundo em areia acinzentada, puxado da parede da foto da equipe,
+     para a foto se dissolver nele pela esquerda */
+  background: linear-gradient(90deg, #f5f2ee 0%, #ece7e1 50%, #ddd7d0 100%);
 }
-.hero__grade { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); }
-.hero__texto { padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.hero__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: 2rem; min-height: min(780px, calc(100svh - var(--topo-altura))); padding-top: clamp(2.5rem, 6vw, 5rem); }
+.hero__texto { position: relative; z-index: 1; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
 .selo-topo {
   display: inline-block; font-size: .85rem; font-weight: 500; color: var(--bronze);
   border: 1px solid rgba(127, 89, 44, .35); border-radius: 999px; padding: .35rem 1rem; margin-bottom: 1.5rem;
@@ -183,20 +183,19 @@ em { font-style: italic; }
 .estrelas { color: #c8952e; letter-spacing: .08em; font-size: .9em; }
 .nota .estrelas { font-family: var(--sans); font-size: .75rem; vertical-align: middle; }
 
-.hero__imagem { position: relative; align-self: end; justify-self: center; width: min(100%, 470px); }
-.hero__escudo {
-  position: absolute; inset: 9% 6% 0 6%;
-  background: linear-gradient(170deg, #a07a49 0%, var(--bronze) 45%, var(--azul) 100%);
-  border-radius: 46% 46% 0 0 / 30% 30% 0 0;
-  opacity: .95;
+/* Foto da equipe ocupando todo o lado direito, de cima a baixo, com a
+   lateral esquerda se dissolvendo no fundo. A foto fica 100% opaca;
+   o esfumado é só uma máscara na borda, sem nada por trás das pessoas.
+   No parallax a caixa inteira desce devagar: a fresta que abriria em cima
+   fica escondida sob o topo fixo, e a de baixo é cortada pela própria seção. */
+.hero__imagem {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(50%, 780px); z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
 }
-.hero__escudo { z-index: 0; }
-.hero__imagem img { position: relative; z-index: 1; width: 100%; }
-/* A foto é 100% opaca; o esfumado da base é uma camada azul por cima,
-   que emenda com a faixa azul logo abaixo (nada de transparência na pessoa) */
-.hero__imagem::after {
-  content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 30%; z-index: 2; pointer-events: none;
-  background: linear-gradient(180deg, rgba(26, 29, 66, 0) 0%, rgba(26, 29, 66, .55) 45%, var(--azul) 88%);
+.hero__imagem img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0%;
 }
 
 /* ---------- Faixa de confiança ---------- */
@@ -450,19 +449,17 @@ body { overflow-x: clip; } /* as entradas laterais não podem criar rolagem para
 .mov [data-mov="direita"] { opacity: 0; translate: 64px 0; }
 
 /* Primeira tela: abertura por animação CSS, que roda igual a cada carregamento.
-   A pessoa já está lá; o arco do escudo cresce por trás dela. */
+   A foto da equipe já está lá e só se assenta, de leve, sem transparência. */
 @keyframes mov-sobe { from { opacity: 0; translate: 0 36px; } }
 @keyframes mov-palavra { from { translate: 0 115%; rotate: 5deg; } }
 @keyframes mov-desenha { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes mov-escudo { from { scale: 1 0; } }
-@keyframes mov-foto { from { translate: 0 40px; } }
+@keyframes mov-foto { from { scale: 1.08; } }
 @keyframes mov-estrela { from { opacity: .18; scale: .3; } }
 .mov .hero [data-mov], .mov .hero [data-mov] * { transition: none; }
 .mov-pronto .hero [data-mov="sobe"] { animation: mov-sobe 1s var(--suave) calc(var(--atraso, 0ms) + var(--i, 0) * 110ms) both; }
 .mov-pronto .hero .onda[data-mov] { animation: mov-desenha 1.2s var(--suave) var(--atraso) both; }
 .mov-pronto .hero [data-mov="palavras"] .palavra > span { animation: mov-palavra 1.25s var(--suave) calc(var(--atraso) + var(--i) * 65ms) both; }
-.mov-pronto .hero__escudo[data-mov] { transform-origin: 50% 100%; animation: mov-escudo 1.6s var(--suave) var(--atraso) both; }
-.mov-pronto .hero [data-mov="foto"] { animation: mov-foto 1.6s var(--suave) var(--atraso) both; }
+.mov-pronto .hero [data-mov="foto"] { transform-origin: 60% 20%; animation: mov-foto 2.2s var(--suave) var(--atraso) both; }
 .mov-pronto .hero .estrela { animation: mov-estrela .8s var(--mola) calc(1500ms + var(--j) * 95ms) both; }
 
 /* Faixa de registros: um por vez, com a estrelinha girando */
@@ -553,9 +550,16 @@ body { overflow-x: clip; } /* as entradas laterais não podem criar rolagem para
   .menu ul a::after { display: none; }
   .menu__cta { min-height: 52px; font-size: 1rem; }
 
-  .hero__grade { grid-template-columns: 1fr; gap: 0; }
+  .hero { background: linear-gradient(180deg, #f5f2ee 0%, #ece7e1 100%); }
+  .hero__grade { grid-template-columns: 1fr; gap: 0; min-height: 0; }
   .hero__texto { padding-bottom: 2rem; }
-  .hero__imagem { width: min(78%, 360px); }
+  /* No celular a foto vem depois do texto, na largura toda, esfumando pelo alto */
+  .hero__imagem {
+    position: relative; width: auto; height: min(118vw, 560px); margin-inline: -16px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+  }
+  .hero__imagem img { object-position: 50% 10%; }
 
   .passos { grid-template-columns: 1fr; }
   .passo:not(:last-child)::after { display: none; }

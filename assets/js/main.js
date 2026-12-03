@@ -117,8 +117,7 @@
     marcar(".hero__sub", "sobe", 750);
     marcar(".hero__acoes", "sobe", 900);
     marcar(".hero__provas li", "sobe", 1050);
-    marcar(".hero__escudo", "escudo", 250);
-    marcar(".hero__imagem img", "foto", 500);
+    marcar(".hero__imagem img", "foto", 0);
 
     /* Demais seções: cada uma com seu jeito */
     /* Ondinhas fora da primeira tela: o desenho acompanha a rolagem (ver desenharOndas) */
@@ -207,11 +206,10 @@
     };
   }
 
-  /* Efeitos presos à rolagem: profundidade na primeira tela, foto do escudo,
+  /* Efeitos presos à rolagem: profundidade na primeira tela, foto da qualidade,
      símbolo dos profissionais, capa do artigo e a seção escura que se abre */
   var heroTexto = document.querySelector(".hero__texto");
-  var heroFoto = document.querySelector(".hero__imagem img");
-  var heroEscudo = document.querySelector(".hero__escudo");
+  var heroFoto = document.querySelector(".hero__imagem");
   var fotoQualidade = document.querySelector(".qualidade__imagem img");
   var simbolo = document.querySelector(".profissionais__simbolo");
   var capaArtigo = document.querySelector(".artigo__capa img");
@@ -288,7 +286,6 @@
     if (hero && y < alturaHero) {
       if (heroTexto) { heroTexto.style.transform = "translateY(" + (y * 0.18).toFixed(1) + "px)"; heroTexto.style.opacity = (1 - (y / alturaHero) * 0.9).toFixed(3); }
       if (heroFoto) heroFoto.style.transform = "translateY(" + (y * 0.1).toFixed(1) + "px)";
-      if (heroEscudo) heroEscudo.style.transform = "translateY(" + (y * 0.22).toFixed(1) + "px)";
     }
     if (fotoQualidade) fotoQualidade.style.transform = "translateY(" + ((0.5 - pQual) * 70).toFixed(1) + "px) rotate(" + ((0.5 - pQual) * 6).toFixed(2) + "deg)";
     if (simbolo) simbolo.style.transform = "rotate(" + ((pSimb - 0.5) * 24).toFixed(2) + "deg)";
